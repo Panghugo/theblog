@@ -7,9 +7,7 @@ interface MarkdownProps {
 
 export default function Markdown({ content }: MarkdownProps) {
   return (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm]}
-      className="prose prose-lg dark:prose-invert max-w-none
+    <div className="prose prose-lg dark:prose-invert max-w-none
         prose-headings:font-bold prose-headings:text-gray-900 dark:prose-headings:text-white
         prose-h1:text-4xl prose-h1:mt-8 prose-h1:mb-4
         prose-h2:text-2xl prose-h2:mt-8 prose-h2:mb-4
@@ -24,9 +22,10 @@ export default function Markdown({ content }: MarkdownProps) {
         prose-ol:list-decimal prose-ol:pl-6 prose-ol:mb-4
         prose-li:text-gray-700 dark:prose-li:text-gray-300
         prose-img:rounded-lg prose-img:shadow-lg
-      "
-    >
-      {content}
-    </ReactMarkdown>
+      ">
+      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        {content}
+      </ReactMarkdown>
+    </div>
   );
 }
