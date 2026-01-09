@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "个人博客",
-  description: "分享技术、思考与生活",
+  title: "随时上场 - 捕捉商业与时代的转场",
+  description: "关注创造者，读懂与我们有关的商业世界。深度分析、访谈和观察，帮助你在时代变化中随时上场。",
 };
 
 export default function RootLayout({
