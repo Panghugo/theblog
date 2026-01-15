@@ -1,17 +1,18 @@
 import Navigation from '@/components/Navigation';
 import Markdown from '@/components/Markdown';
-import { posts } from '@/lib/posts';
+import { getPostBySlug, getAllPostSlugs } from '@/lib/posts';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
-  return posts.map((post) => ({
-    id: post.id,
+  const slugs = await getAllPostSlugs();
+  return slugs.map((slug) => ({
+    slug,
   }));
 }
 
-export default function PostPage({ params }: { params: { id: string } }) {
-  const post = posts.find((p) => p.id === params.id);
+export default async function PostPage({ params }: { params: { slug: string } }) {
+  const post = await getPostBySlug(params.slug);
 
   if (!post) {
     notFound();
@@ -59,6 +60,15 @@ export default function PostPage({ params }: { params: { id: string } }) {
         {/* Article Footer */}
         <footer className="py-12 px-6 sm:px-8 border-t border-gray-200 dark:border-gray-800">
           <div className="max-w-3xl mx-auto">
+            <div className="flex items-center justify-between mb-6">
+              <div className="text-sm text-gray-500 dark:text-gray-400">
+                作者：{post.author}
+              </div>
+              <time className="text-sm text-gray-500 dark:text-gray-400">
+                {post.date}
+              </time>
+            </div>
+
             <Link
               href="/"
               className="inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-full font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
